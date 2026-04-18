@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="An interactive presentation on the topic of Fertilization.">
+    <title>Fertilization Presentation</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Outfit:wght@500;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="login-screen" class="login-overlay">
+        <div class="login-panel glass-panel">
+            <h2 style="margin-bottom: 0.5rem; text-align: center;"><i class="fa-solid fa-lock" style="color: var(--primary-cyan);"></i> Presentation Access</h2>
+            <p style="text-align: center; color: var(--text-muted); margin-bottom: 2rem;">Role-based authentication required.</p>
+            <input type="password" id="password-input" class="password-input" placeholder="Enter Password" />
+            <button id="login-btn" class="glass-btn" style="width: 100%; justify-content: center;">Unlock</button>
+            <p id="login-error" class="error-msg" style="display: none; color: #ff4b4b; text-align: center; margin-top: 1rem;">Invalid password.</p>
+        </div>
+    </div>
+
+    <!-- Admin Global Controls -->
+    <div id="admin-toolbar" class="admin-toolbar admin-only">
+        <div class="toolbar-header" style="font-size: 0.9rem; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 1rem; color: var(--primary-cyan);">Admin Controls</div>
+        <button id="add-slide-btn" class="admin-action-btn"><i class="fa-solid fa-plus"></i> Add Slide</button>
+        <button id="delete-slide-btn" class="admin-action-btn"><i class="fa-solid fa-trash"></i> Delete Slide</button>
+        
+        <div style="display: flex; gap: 5px;">
+             <button id="move-left-btn" class="admin-action-btn" style="flex:1; justify-content:center; padding: 10px 0;" title="Move Slide Left (Earlier)"><i class="fa-solid fa-arrow-left"></i></button>
+             <button id="move-right-btn" class="admin-action-btn" style="flex:1; justify-content:center; padding: 10px 0;" title="Move Slide Right (Later)"><i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+        <div style="font-size: 0.8rem; color: #fff; margin-top: 5px;">Content Logic:</div>
+        <button id="toggle-move-mode-btn" class="admin-action-btn" style="background: rgba(255, 165, 0, 0.2);"><i class="fa-solid fa-arrows-up-down-left-right"></i> Move Mode: OFF</button>
+        <button id="add-text-btn" class="admin-action-btn"><i class="fa-solid fa-paragraph"></i> Add Paragraph</button>
+        <button id="change-bg-btn" class="admin-action-btn"><i class="fa-solid fa-image"></i> Slide Background</button>
+        <button id="add-media-btn" class="admin-action-btn"><i class="fa-solid fa-video"></i> Add Media</button>
+        <div style="height: 1px; background: rgba(255,255,255,0.2); margin: 1rem 0;"></div>
+        <div style="display: flex; gap: 5px;">
+             <button id="save-presentation-btn" class="admin-action-btn" style="flex: 2; background: rgba(0, 240, 255, 0.2); border-color: var(--primary-cyan);"><i class="fa-solid fa-save"></i> Save Changes</button>
+             <button id="reset-presentation-btn" class="admin-action-btn" style="flex: 1; justify-content: center; background: rgba(255, 0, 0, 0.2); border-color: red;" title="Reset to Original (Wipes Saved Changes)"><i class="fa-solid fa-rotate-left"></i> Reset</button>
+        </div>
+    </div>
+
+    <div class="presentation-container">
+        
+        <!-- Slide 1: Title -->
+        <section class="slide active" id="slide-1">
+            <div class="slide-background" style="background-image: url('assets/embryology_science_fertilization.png');"></div>
+            <div class="slide-content center-align">
+                <div style="margin-bottom: 2rem; display: flex; gap: 2rem; justify-content: center;">
+                    <i class="fa-solid fa-dna" style="font-size: 4rem; color: var(--primary-purple); filter: drop-shadow(0 0 15px var(--primary-purple));"></i>
+                    <i class="fa-solid fa-microscope" style="font-size: 4rem; color: var(--primary-cyan); filter: drop-shadow(0 0 15px var(--primary-cyan));"></i>
+                </div>
+                <h1 class="main-title" style="font-size: clamp(3.5rem, 8vw, 7rem); margin-bottom: 0.5rem; text-shadow: 0 0 20px rgba(0,240,255,0.4);">Fertilization in Humans</h1>
+                <p class="subtitle" style="margin-bottom: 3.5rem; color: var(--text-main); letter-spacing: 4px;">Definition, Conditions, Steps, and Consequences</p>
+                
+                <div class="glass-panel" style="padding: 2rem 4rem; border: 1px solid rgba(0, 240, 255, 0.3); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 20px rgba(0, 240, 255, 0.1);">
+                    <p style="font-size: 1.2rem; color: var(--text-muted); margin-bottom: 0.5rem;"><strong>Name:</strong> Si Youcef Bassmala Manar</p>
+                    <p style="font-size: 1.2rem; color: var(--text-muted); margin-bottom: 0.5rem;"><strong>Class:</strong> Biology / Embryology</p>
+                    <p style="font-size: 1.2rem; color: var(--text-muted); margin-bottom: 0;"><strong>Date:</strong> 2026</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 2: Definition -->
+        <section class="slide" id="slide-2">
+            <div class="slide-background" style="background-image: url('assets/intro_bg.png');"></div>
+            <div class="slide-content left-align">
+                <h1 class="slide-title">Definition</h1>
+                <div class="glass-panel" style="max-width: 900px; width: 100%;">
+                    <p style="font-size: 1.3rem; line-height: 1.8;">Fertilization is the fusion of a male gamete (<span class="glow-text">sperm</span>) and a female gamete (<span class="glow-text">secondary oocyte</span>).</p>
+                    <ul class="styled-list" style="margin-top: 1.5rem; margin-bottom: 0;">
+                        <li><i class="fa-solid fa-layer-group"></i>Formation of a zygote</li>
+                        <li><i class="fa-solid fa-dna"></i>Restoration of diploid chromosome number (2n = 46)</li>
+                        <li><i class="fa-solid fa-seedling"></i>Beginning of a new individual</li>
+                    </ul>
+                    <div class="diagram-slot">
+                        <i class="fa-solid fa-image" style="margin-right: 10px;"></i> [Insert Fertilization Animation/Diagram Here]
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 3: General Overview -->
+        <section class="slide" id="slide-3">
+            <div class="slide-background" style="background-image: url('assets/embryology_bg.png');"></div>
+            <div class="particles" id="particles"></div>
+            <div class="slide-content center-align">
+                <h2 class="slide-title">General Overview</h2>
+                <div class="glass-panel" style="max-width: 900px; width: 100%; text-align: left;">
+                    <p style="font-size: 1.2rem; line-height: 1.8; margin-bottom: 1.5rem;">Fertilization occurs in the female reproductive tract, specifically located in the <span class="glow-text">ampulla</span> of the fallopian tube.</p>
+                    <p style="font-size: 1.2rem; margin-bottom: 1rem;"><strong>Requires critical coordination between:</strong></p>
+                    <ul class="styled-list" style="margin-bottom: 0;">
+                        <li>Gametes</li>
+                        <li>Hormones</li>
+                        <li>Reproductive structures</li>
+                    </ul>
+                    <div class="diagram-slot">
+                        <i class="fa-solid fa-diagram-project" style="margin-right: 10px;"></i> [Insert Labeled Reproductive System Diagram Here]
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 4: Conditions (Timing) -->
+        <section class="slide" id="slide-4">
+            <div class="slide-background" style="background-image: url('assets/embryology_neon_bg.png');"></div>
+            <div class="slide-content right-align">
+                <h2 class="slide-title">1. Conditions: Timing</h2>
+                <div class="glass-panel" style="max-width: 900px; display: inline-block; text-align: left;">
+                    <p style="font-size: 1.2rem; line-height: 1.8; margin-bottom: 1.5rem;">The <span class="glow-text">Fertile Window</span> is heavily reliant on the lifespan of gametes after release.</p>
+                    <ul class="styled-list" style="margin-bottom: 0;">
+                        <li><i class="fa-solid fa-clock"></i><strong>Oocyte lifespan:</strong> Remains viable for approximately 24 hours after ovulation.</li>
+                        <li><i class="fa-solid fa-clock"></i><strong>Sperm lifespan:</strong> Can survive for 2 to 5 days within the female reproductive tract.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 5: Conditions (Biological) -->
+        <section class="slide" id="slide-5">
+            <div class="slide-background" style="background-image: url('assets/stages_image.png'); opacity: 0.6;"></div>
+            <div class="slide-content left-align">
+                <h2 class="slide-title">2. Conditions: Biological</h2>
+                <div class="glass-panel" style="max-width: 900px; width: 100%;">
+                    <p style="font-size: 1.2rem; line-height: 1.8; margin-bottom: 1.5rem;">A healthy environment and mature cells are required for successful fusion.</p>
+                    <ul class="styled-list" style="margin-bottom: 0;">
+                        <li><i class="fa-solid fa-check-circle"></i>Mature oocyte</li>
+                        <li><i class="fa-solid fa-check-circle"></i>Motile sperm</li>
+                        <li><i class="fa-solid fa-check-circle"></i>Healthy reproductive tract</li>
+                        <li><i class="fa-solid fa-check-circle"></i>Proper cervical mucus consistency to facilitate sperm passage</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 6: Conditions (Hormonal) -->
+        <section class="slide" id="slide-6">
+            <div class="slide-background" style="background-image: url('assets/embryology_macro_bg.png');"></div>
+            <div class="slide-content center-align">
+                <h2 class="slide-title">3. Conditions: Hormonal</h2>
+                <div class="glass-panel" style="max-width: 900px; width: 100%; text-align: left;">
+                    <ul class="styled-list" style="margin-bottom: 0;">
+                        <li><strong>GnRH:</strong> Initiates pituitary stimulation</li>
+                        <li><strong>FSH:</strong> Drives follicle growth</li>
+                        <li><strong>LH:</strong> Triggers ovulation</li>
+                        <li><strong>Estrogen & Progesterone:</strong> Responsible for uterine preparation</li>
+                    </ul>
+                    <div class="diagram-slot">
+                        <i class="fa-solid fa-project-diagram" style="margin-right: 10px;"></i> [Insert Hormone Flow Diagram Here]
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 7: Steps (Sperm Transport) -->
+        <section class="slide" id="slide-7">
+            <div class="slide-background" style="background-image: url('assets/embryology_emerald_bg.png');"></div>
+            <div class="slide-content right-align">
+                <h2 class="slide-title">Step 1: Sperm Transport</h2>
+                <div class="glass-panel" style="max-width: 900px; display: inline-block; text-align: left;">
+                    <p style="font-size: 1.2rem; line-height: 1.8;">After ejaculation, millions of sperm are deposited. However, navigating the highly defensive female reproductive tract means that only a few hundred robust sperm will survive to reach the oocyte in the ampulla.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 8: Steps (Capacitation) -->
+        <section class="slide" id="slide-8">
+            <div class="slide-background" style="background-image: url('assets/embryology_gold_bg.png');"></div>
+            <div class="slide-content center-align">
+                <h2 class="slide-title">Step 2: Capacitation</h2>
+                <div class="glass-panel" style="max-width: 900px; text-align: left;">
+                    <p style="font-size: 1.2rem; line-height: 1.8; margin-bottom: 1.5rem;"><span class="glow-text">Capacitation</span> is essential for sperm activation.</p>
+                    <ul class="styled-list" style="margin-bottom: 0;">
+                        <li>Physiological changes to the sperm membrane</li>
+                        <li>Massively increased motility (hyperactivation)</li>
+                        <li>Enhanced ability to bind to the oocyte</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 9: Steps (Acrosome Reaction) -->
+        <section class="slide" id="slide-9">
+            <div class="slide-background" style="background-image: url('assets/embryology_science_cleavage.png');"></div>
+            <div class="slide-content left-align">
+                <h2 class="slide-title">Step 3: Acrosome Reaction</h2>
+                <div class="glass-panel" style="max-width: 900px;">
+                    <p style="font-size: 1.2rem; line-height: 1.8; margin-bottom: 1.5rem;">Sperm must digest the protective layers of the oocyte.</p>
+                    <ul class="styled-list" style="margin-bottom: 0;">
+                        <li>Release of highly specialized enzymes (<span class="glow-text">acrosin, hyaluronidase</span>)</li>
+                        <li>Successful penetration of the <span class="glow-text">zona pellucida</span></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 10: Steps (Fusion) -->
+        <section class="slide" id="slide-10">
+            <div class="slide-background" style="background-image: url('assets/bg2.png');"></div>
+            <div class="slide-content right-align">
+                <h2 class="slide-title">Step 4: Fusion</h2>
+                <div class="glass-panel" style="max-width: 900px; display: inline-block; text-align: left;">
+                    <p style="font-size: 1.2rem; line-height: 1.8; margin-bottom: 1.5rem;">The ultimate biological connection occurs.</p>
+                    <ul class="styled-list" style="margin-bottom: 0;">
+                        <li>Membrane fusion between sperm and oocyte</li>
+                        <li>The sperm nucleus safely enters the oocyte cytoplasm</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 11: Steps (Block to Polyspermy) -->
+        <section class="slide" id="slide-11">
+            <div class="slide-background" style="background-image: url('assets/bg1.png');"></div>
+            <div class="slide-content center-align">
+                <h2 class="slide-title">Step 5: Block to Polyspermy</h2>
+                <div class="glass-panel" style="max-width: 900px; text-align: left;">
+                    <p style="font-size: 1.2rem; line-height: 1.8; margin-bottom: 1.5rem;">To protect the genetic integrity, the oocyte instantly seals itself.</p>
+                    <ul class="styled-list" style="margin-bottom: 0;">
+                        <li><span class="glow-text">Cortical Reaction:</span> Release of cortical granules</li>
+                        <li><span class="glow-text">Zona Hardening:</span> Prevents any other sperm from penetrating</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 12: Steps (Zygote Formation) -->
+        <section class="slide" id="slide-12">
+            <div class="slide-background" style="background-image: url('assets/results_image.png');"></div>
+            <div class="slide-content left-align">
+                <h2 class="slide-title">Step 6: Zygote Formation</h2>
+                <div class="glass-panel" style="max-width: 900px; width: 100%;">
+                    <ul class="styled-list" style="margin-bottom: 1.5rem;">
+                        <li>Completion of <span class="glow-text">meiosis II</span> in the oocyte</li>
+                        <li>Fusion of the male and female pronuclei</li>
+                        <li>Formation of the diploid zygote begins life</li>
+                    </ul>
+                    <div class="diagram-slot" style="margin-bottom: 1.5rem;">
+                        <i class="fa-solid fa-play-circle" style="margin-right: 10px;"></i> [Insert Step-by-Step Visual Sequence Animation Here]
+                    </div>
+                    <div style="text-align: center;">
+                        <button id="video-btn" class="glass-btn"><i class="fa-brands fa-pinterest"></i> Watch Cycle of Life Animation</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 13: Consequences (Genetic) -->
+        <section class="slide" id="slide-13">
+            <div class="slide-background" style="background-image: url('assets/embryology_neon_bg.png');"></div>
+            <div class="slide-content right-align">
+                <h2 class="slide-title">Consequences: Genetic</h2>
+                <div class="glass-panel" style="max-width: 900px; display: inline-block; text-align: left;">
+                    <ul class="styled-list" style="margin-bottom: 0;">
+                        <li><span class="glow-text">Diploid Restoration:</span> Returning to the 2n = 46 state</li>
+                        <li><span class="glow-text">DNA Mixing:</span> Creating immense genetic variation</li>
+                        <li><span class="glow-text">Sex Determination:</span> Established instantly via XX or XY chromosomes</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 14: Consequences (Cellular) -->
+        <section class="slide" id="slide-14">
+            <div class="slide-background" style="background-image: url('assets/embryology_bg.png');"></div>
+            <div class="slide-content left-align">
+                <h2 class="slide-title">Consequences: Cellular</h2>
+                <div class="glass-panel" style="max-width: 900px;">
+                    <p style="font-size: 1.2rem; line-height: 1.8; margin-bottom: 1.5rem;">With fusion complete, the zygote immediately springs into action.</p>
+                    <ul class="styled-list" style="margin-bottom: 0;">
+                        <li>Rapid activation of cellular metabolism</li>
+                        <li>Initiation of <span class="glow-text">Cleavage Divisions</span> (rapid cellular replication)</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 15: Consequences (Developmental) -->
+        <section class="slide" id="slide-15">
+            <div class="slide-background" style="background-image: url('assets/embryology_emerald_bg.png');"></div>
+            <div class="slide-content center-align">
+                <h2 class="slide-title">Consequences: Developmental</h2>
+                <div class="glass-panel" style="max-width: 900px; width: 100%; text-align: left;">
+                    <ul class="styled-list" style="margin-bottom: 0;">
+                        <li>Progression from Morula into a <span class="glow-text">Blastocyst</span></li>
+                        <li>Successful implantation into the uterine wall</li>
+                        <li>The official start of embryogenesis</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 16: Consequences (Hormonal) -->
+        <section class="slide" id="slide-16">
+            <div class="slide-background" style="background-image: url('assets/embryology_gold_bg.png');"></div>
+            <div class="slide-content right-align">
+                <h2 class="slide-title">Consequences: Hormonal</h2>
+                <div class="glass-panel" style="max-width: 900px; display: inline-block; text-align: left; width: 100%;">
+                    <ul class="styled-list" style="margin-bottom: 1.5rem;">
+                        <li><strong>hCG secretion:</strong> Signals pregnancy</li>
+                        <li>Maintenance of the corpus luteum</li>
+                        <li>Continued progesterone production to support the pregnancy</li>
+                    </ul>
+                    <div class="diagram-slot">
+                        <i class="fa-solid fa-chart-line" style="margin-right: 10px;"></i> [Insert Development Timeline Diagram Here]
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 17: Conclusion -->
+        <section class="slide" id="slide-17">
+            <div class="slide-background" style="background-image: url('assets/intro_bg.png');"></div>
+            <div class="slide-content center-align">
+                <h2 class="slide-title" style="font-size: 3rem;">Conclusion</h2>
+                <div class="glass-panel" style="max-width: 900px;">
+                    <p style="font-size: 1.2rem; line-height: 1.8; margin-bottom: 1.5rem;">Fertilization is a complex, brilliantly regulated process.</p>
+                    <p style="font-size: 1.2rem; line-height: 1.8;">It ensures not only the continuous genetic legacy of human biology but successfully choreographs the exact steps required for the development of an entirely new organism.</p>
+                </div>
+            </div>
+        </section>
+        <!-- Slide 18: Purple Biological Thank You -->
+        <section class="slide" id="slide-18">
+            <div class="slide-background" style="background-image: url('assets/thank_you_bg.png');"></div>
+            <div class="slide-content center-align">
+                <div class="glass-panel" style="max-width: 900px; padding: 4rem; border-color: var(--primary-purple); box-shadow: 0 0 40px rgba(162, 59, 255, 0.3);">
+                    <h1 class="main-title" style="font-size: clamp(3rem, 6vw, 5rem); margin-bottom: 1rem; background: linear-gradient(to right, var(--primary-purple), var(--primary-cyan)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Thank you for your attention!</h1>
+                    <p style="font-size: 1.5rem; color: var(--text-muted); letter-spacing: 2px; text-transform: uppercase;">Si Youcef Bassmala Manar</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 19: Professional High-End Thank You -->
+        <section class="slide" id="slide-19">
+            <div class="slide-background" style="background-image: url('assets/pro_thank_you_bg.png'); filter: brightness(0.6) contrast(1.1);"></div>
+            <div class="slide-content center-align" style="justify-content: center;">
+                <div class="glass-panel" style="max-width: 1000px; padding: 5rem; border: 1px solid rgba(255, 215, 0, 0.3); background: rgba(10, 15, 30, 0.85); box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8), inset 0 0 40px rgba(255, 215, 0, 0.05); border-radius: 20px;">
+                    <i class="fa-solid fa-graduation-cap" style="font-size: 3rem; color: #ffd700; margin-bottom: 2rem; filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.5));"></i>
+                    <h1 class="main-title" style="font-size: clamp(3rem, 6vw, 4.5rem); margin-bottom: 1.5rem; background: linear-gradient(to right, #ffffff, #ffd700); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-shadow: 0 4px 20px rgba(255, 215, 0, 0.2);">Thanks for your attention</h1>
+                    <div style="height: 2px; width: 100px; background: #ffd700; margin: 0 auto 2rem auto; border-radius: 2px;"></div>
+                    <p style="font-size: 1.6rem; color: #e0e0e0; letter-spacing: 3px; font-weight: 300;">Si Youcef Bassmala Manar</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Navigation Controls -->
+        <div class="controls">
+            <button class="nav-btn" id="prev-btn" title="Previous Slide (Left Arrow)"><i class="fa-solid fa-chevron-left"></i></button>
+            <div class="indicators" id="indicators">
+                <!-- Dots generated by JS -->
+            </div>
+            <button class="nav-btn" id="next-btn" title="Next Slide (Right Arrow)"><i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+        
+        <button class="autoplay-btn" id="autoplay-btn" title="Toggle Auto-Play"><i class="fa-solid fa-play"></i> Play</button>
+        
+    </div>
+
+    <!-- Video Modal -->
+    <div id="video-modal" class="modal">
+        <div class="modal-content glass-panel">
+            <span id="close-modal-btn" class="close-btn"><i class="fa-solid fa-times"></i></span>
+            <div style="display:flex; justify-content:center; align-items:center; width: 100%; height: 100%; border-radius: 10px; overflow: hidden; background: #000;">
+                <a data-pin-do="embedPin" data-pin-width="large" href="https://www.pinterest.com/pin/926756429552726061/"></a>
+            </div>
+        </div>
+    </div>
+
+    <script async defer src="//assets.pinterest.com/js/pinit.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>
